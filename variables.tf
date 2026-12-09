@@ -4,11 +4,17 @@ Map of dedicated_host_group_lookup, attributes below
 Required:
     - name
     - resource_group_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name                = string
     resource_group_name = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -16,7 +22,7 @@ EOT
         can(regex("^[^_\\W][\\w-.]{0,78}[\\w]$", v.name))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[^_\\W][\\w-.]{0,78}[\\w]$"
   }
   validation {
     condition = alltrue([
